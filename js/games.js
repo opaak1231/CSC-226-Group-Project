@@ -453,39 +453,32 @@
         refreshIcons();
     }
 
-    /* =====================================
-       10. DELETE GAME
-       ===================================== */
+    /* 10. DELETE GAME */
 
     function deleteGame(id) {
-        const game = games.find(
-            item => item.id === id
-        );
+        const game = games.find(item => item.id === id);
+        if (!game) return;
 
-        if (!game) {
+        try {
+            const events = JSON.parse(
+                localStorage.getItem("taskquest-events-v1") || "[]"
+            );
+
+            if (events.some(event => event.gameId === id)) {
+                alert("Please delete associated events first.");
+                return;
+            }
+        } catch (error) {
+            alert("Unable to check associated events.");
             return;
         }
 
-        const confirmed = window.confirm(
-            `Delete "${game.name}" from your library?`
-        );
+        if (!confirm(`Delete "${game.name}"?`)) return;
 
-        if (!confirmed) {
-            return;
+        if (saveGames(games.filter(item => item.id !== id))) {
+            renderGames();
+            showStatus("Game deleted successfully.");
         }
-
-        const nextGames = games.filter(
-            item => item.id !== id
-        );
-
-        if (!saveGames(nextGames)) {
-            return;
-        }
-
-        renderGames();
-        showStatus(
-            "Game deleted successfully."
-        );
     }
 
     /* =====================================
@@ -531,7 +524,7 @@
 
         const color =
             isValidColor(game.color)
-                 ? game.color : "#384C65";
+                ? game.color : "#384C65";
 
         cover.style.setProperty(
             "--game-color", color
@@ -553,14 +546,14 @@
 
         const favoriteButton = createElement(
             "button", game.favorite
-                ? "gl-favorite active" : "gl-favorite"
+            ? "gl-favorite active" : "gl-favorite"
         );
 
         favoriteButton.type = "button";
 
         favoriteButton.setAttribute(
             "aria-label", game.favorite
-                ? "Remove from favorites" : "Add to favorites"
+            ? "Remove from favorites" : "Add to favorites"
         );
 
         favoriteButton.setAttribute(
@@ -598,7 +591,7 @@
         info.append(
             createElement(
                 "p", "", "Currency: " +
-                (game.currency || "Not specified")
+            (game.currency || "Not specified")
             ),
 
             createElement(
@@ -607,12 +600,12 @@
 
             createElement(
                 "p", "", "Weekly Reset: " +
-                (game.weeklyReset || "Monday")
+            (game.weeklyReset || "Monday")
             ),
 
             createElement(
                 "p", "", "Time Zone: " +
-                (game.timezone || "UTC")
+            (game.timezone || "UTC")
             )
         );
 
@@ -632,15 +625,23 @@
 
         /* Future Game Event button */
 
+
         const eventsButton = createElement(
-            "button", "gl-view-events", "View Events — Coming Soon"
+            "button",
+            "gl-view-events",
+            "View Events"
         );
 
         eventsButton.type = "button";
 
-        eventsButton.disabled = true;
+        eventsButton.addEventListener("click", () => {
 
-        eventsButton.title = "Game Event Management will be connected later.";
+            window.location.href =
+                "./events.html?gameId=" +
+                encodeURIComponent(game.id);
+
+        });
+
 
         /* Card action buttons */
 
@@ -730,6 +731,39 @@
        ===================================== */
 
     function updateStatistics() {
+
+        const activeGameEvents =
+            document.getElementById("activeGameEvents");
+
+        if (activeGameEvents) {
+
+            try {
+
+                const savedEvents = JSON.parse(
+                    localStorage.getItem("taskquest-events-v1") || "[]"
+                );
+
+                const now = Date.now();
+
+                const activeCount = savedEvents.filter(event =>
+
+                    !event.archived &&
+                    event.startAt <= now &&
+                    event.endAt > now &&
+                    games.some(game => game.id === event.gameId)
+
+                ).length;
+
+                activeGameEvents.textContent = activeCount;
+
+            } catch (error) {
+
+                activeGameEvents.textContent = "—";
+
+            }
+
+        }
+
         totalGames.textContent =
             games.length;
 
@@ -787,8 +821,8 @@
         if (filteredGames.length === 0) {
             const empty = createElement(
                 "p", "gl-empty", games.length === 0
-                    ? "Your game library is empty."
-                    : "No matching games found."
+                ? "Your game library is empty."
+                : "No matching games found."
             );
             gameGrid.appendChild(empty);
         }
@@ -802,7 +836,7 @@
         });
 
         /* Render add card */
-      
+
         gameGrid.appendChild(
             createAddCard()
         );
