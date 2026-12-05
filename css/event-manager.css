@@ -1,0 +1,482 @@
+/*活动页面设计*/
+
+/*TASKQUEST GAME EVENT MANAGEMENT*/
+
+.ev-main {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 40px 32px 80px;
+}
+
+.ev-breadcrumb,
+.ev-help {
+    color: var(--text-secondary, #71717A);
+    font-size: 14px;
+}
+
+.ev-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin: 24px 0 32px;
+}
+
+.ev-heading h1 {
+    margin: 0 0 8px;
+    font-size: 36px;
+}
+
+.ev-heading p {
+    margin: 0;
+    color: var(--text-secondary, #71717A);
+}
+
+/* BUTTONS */
+
+.ev-main button,
+.ev-dialog button {
+    cursor: pointer;
+    border: 1px solid var(--border, #E4E4E7);
+    border-radius: 10px;
+    padding: 10px 16px;
+    font: inherit;
+}
+
+.ev-primary {
+    background: var(--accent, #384C65);
+    color: #FFFFFF;
+    border-color: transparent !important;
+    font-weight: 600 !important;
+}
+
+.ev-primary:hover {
+    background: var(--accent-hover, #293B52);
+}
+
+.ev-main button:disabled,
+.ev-dialog button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* STATISTICS */
+
+.ev-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.ev-stat {
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--border, #E4E4E7);
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.ev-stat span {
+    display: block;
+    color: var(--text-secondary, #71717A);
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.ev-stat strong {
+    font-size: 32px;
+    color: var(--accent-visible, #384C65);
+}
+
+/* SEARCH AND FILTER */
+
+.ev-toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.ev-toolbar input,
+.ev-toolbar select,
+.ev-dialog input:not([type="checkbox"]),
+.ev-dialog select,
+.ev-dialog textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid var(--border, #E4E4E7);
+    border-radius: 10px;
+    background: var(--surface, #FFFFFF);
+    color: var(--text, #18181B);
+    font: inherit;
+}
+
+/* EVENT GRID */
+
+.ev-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 24px;
+}
+
+.ev-card {
+    min-width: 0;
+    overflow: hidden;
+    border-radius: 16px;
+    background: var(--surface, #FFFFFF);
+    border: 1px solid var(--border, #E4E4E7);
+}
+
+.ev-cover {
+    aspect-ratio: 16 / 7;
+    background: var(--event-color, #384C65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 42px;
+    overflow: hidden;
+}
+
+.ev-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ev-card-content {
+    padding: 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.ev-card-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.ev-card-heading h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+.ev-card-heading p,
+.ev-card-content p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.ev-status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: var(--accent-soft, #C0C9D8);
+    color: #384C65;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.ev-status.active {
+    background: #DCFCE7;
+    color: #166534;
+}
+
+.ev-status.expired {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.ev-status.archived {
+    background: #E4E4E7;
+    color: #52525B;
+}
+
+/* COUNTDOWN */
+
+.ev-countdown {
+    padding: 14px;
+    background: var(--bg, #F5F6FA);
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* PROGRESS */
+
+.ev-progress-track {
+    height: 9px;
+    border-radius: 20px;
+    background: var(--border, #E4E4E7);
+    overflow: hidden;
+}
+
+.ev-progress-bar {
+    height: 100%;
+    background: var(--accent-visible, #384C65);
+    transition: width 0.3s ease;
+}
+
+/* COMPLETION DAYS */
+
+.ev-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ev-days .ev-day {
+    padding: 8px 2px;
+    min-height: 42px;
+    font-size: 12px;
+    background: var(--bg, #F5F6FA);
+    color: var(--text, #18181B);
+}
+
+.ev-days .completed {
+    background: var(--accent, #384C65);
+    color: #FFFFFF;
+}
+
+.ev-days .missed {
+    background: #FEE2E2;
+    color: #991B1B;
+}
+
+.ev-days .current {
+    outline: 2px solid var(--accent-visible, #384C65);
+}
+
+/* REWARD TABLE */
+
+.ev-reward-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    table-layout: fixed;
+}
+
+.ev-reward-table th,
+.ev-reward-table td {
+    padding: 10px 4px;
+    border-bottom: 1px solid var(--border, #E4E4E7);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.ev-reward-table th:first-child,
+.ev-reward-table td:first-child {
+    text-align: left;
+}
+
+.ev-earned {
+    color: #15803D;
+}
+
+.ev-missed {
+    color: #DC2626;
+}
+
+.ev-final-reward {
+    display: grid;
+    gap: 8px;
+    padding: 16px;
+    background: var(--bg, #F5F6FA);
+    border: 1px solid var(--border, #E4E4E7);
+    border-radius: 12px;
+}
+
+.ev-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ev-actions button {
+    flex: 1;
+}
+
+.ev-delete {
+    color: #DC2626 !important;
+}
+
+.ev-empty {
+    grid-column: 1 / -1;
+    padding: 50px 20px;
+    text-align: center;
+    border: 1px dashed var(--border, #E4E4E7);
+    border-radius: 14px;
+}
+
+/* EVENT DIALOG */
+
+.ev-dialog {
+    width: min(760px, calc(100% - 32px));
+    max-height: 90vh;
+    padding: 26px;
+    overflow-y: auto;
+    border: 1px solid var(--border, #E4E4E7);
+    border-radius: 18px;
+    background: var(--surface, #FFFFFF);
+    color: var(--text, #18181B);
+}
+
+.ev-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.55);
+}
+
+.ev-dialog-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.ev-dialog-heading h2 {
+    margin: 0;
+}
+
+.ev-form-section {
+    display: grid;
+    gap: 14px;
+    padding: 22px 0;
+    border-top: 1px solid var(--border, #E4E4E7);
+}
+
+.ev-form-section h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.ev-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.ev-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ev-field label {
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.ev-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.ev-checkbox input {
+    accent-color: var(--accent, #384C65);
+}
+
+#eventCoverPreview {
+    width: 100%;
+    max-height: 200px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.ev-dialog [hidden] {
+    display: none !important;
+}
+
+/* DYNAMIC REWARD INPUTS */
+
+.ev-reward-row {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+    gap: 8px;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.ev-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#eventFormMessage {
+    color: #DC2626;
+    font-size: 14px;
+}
+
+#scheduleSummary,
+#eventStatus {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+    .ev-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .ev-main {
+        padding: 24px 16px 50px;
+    }
+
+    .ev-heading {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .ev-heading h1 {
+        font-size: 28px;
+    }
+
+    .ev-stats {
+        gap: 8px;
+    }
+
+    .ev-stat {
+        padding: 12px;
+    }
+
+    .ev-stat strong {
+        font-size: 24px;
+    }
+
+    .ev-stat span {
+        font-size: 12px;
+    }
+
+    .ev-toolbar,
+    .ev-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ev-card-content,
+    .ev-dialog {
+        padding: 16px;
+    }
+
+    .ev-reward-row {
+        grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) auto;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .ev-progress-bar {
+        transition: none;
+    }
+}
