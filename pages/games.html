@@ -28,18 +28,13 @@
     <header class="navbar">
 
         <a class="brand" href="../index.html">
-
             <span class="logo" aria-hidden="true">✓</span>
-
             <span>TaskQuest</span>
-
         </a>
 
         <nav class="nav-links">
 
-            <a href="../index.html">
-                Home
-            </a>
+            <a href="../index.html">Home</a>
 
             <a href="../index.html#features">
                 Features
@@ -47,6 +42,10 @@
 
             <a href="../index.html#how-it-works">
                 How It Works
+            </a>
+
+            <a href="./events.html">
+                Game Events
             </a>
 
         </nav>
@@ -57,6 +56,8 @@
 
     </header>
 
+
+
     <!-- MAIN CONTENT -->
 
     <main class="gl-main">
@@ -64,6 +65,7 @@
         <p class="gl-breadcrumb">
             Workspace / Games
         </p>
+
 
         <!-- PAGE HEADING -->
 
@@ -87,6 +89,7 @@
 
         </div>
 
+
         <!-- STATISTICS -->
 
         <section class="gl-stats">
@@ -100,11 +103,8 @@
             </article>
 
             <article class="gl-stat">
-
                 <span>Active Events</span>
-
-                <strong>—</strong>
-
+                <strong id="activeGameEvents">0</strong>
             </article>
 
             <article class="gl-stat">
@@ -116,6 +116,7 @@
             </article>
 
         </section>
+
 
         <!-- SEARCH AND FILTER -->
 
@@ -141,6 +142,7 @@
 
         </div>
 
+
         <!-- GAME CARDS -->
 
         <section id="gameGrid" class="gl-grid" aria-label="Game library">
@@ -151,6 +153,7 @@
         </p>
 
     </main>
+
 
     <!-- ADD / EDIT GAME DIALOG -->
 
@@ -168,9 +171,11 @@
 
         </div>
 
+
         <form id="gameForm">
 
             <input type="hidden" id="gameId">
+
 
             <!-- GAME COVER -->
 
@@ -194,6 +199,7 @@
 
             </div>
 
+
             <!-- GAME INFORMATION -->
 
             <div class="gl-form-grid">
@@ -208,6 +214,7 @@
 
                 </div>
 
+
                 <div class="gl-field">
 
                     <label for="gameServer">
@@ -218,6 +225,7 @@
 
                 </div>
 
+
                 <div class="gl-field">
 
                     <label for="gameCurrency">
@@ -227,6 +235,7 @@
                     <input type="text" id="gameCurrency" maxlength="60" placeholder="Primogems, Gold...">
 
                 </div>
+
 
                 <div class="gl-field">
 
@@ -280,6 +289,7 @@
 
                 </div>
 
+
                 <div class="gl-field">
 
                     <label for="dailyReset">
@@ -289,6 +299,7 @@
                     <input type="time" id="dailyReset" value="04:00" required>
 
                 </div>
+
 
                 <div class="gl-field">
 
@@ -310,6 +321,7 @@
 
                 </div>
 
+
                 <div class="gl-field">
 
                     <label for="gameColor">
@@ -321,6 +333,7 @@
                 </div>
 
             </div>
+
 
             <!-- NOTES -->
 
@@ -334,6 +347,7 @@
 
             </div>
 
+
             <!-- FAVORITE -->
 
             <label class="gl-checkbox">
@@ -344,8 +358,10 @@
 
             </label>
 
+
             <p id="formMessage" class="gl-form-message" role="alert">
             </p>
+
 
             <!-- FORM BUTTONS -->
 
@@ -368,6 +384,7 @@
         </form>
 
     </dialog>
+
 
     <!-- FOOTER -->
 
