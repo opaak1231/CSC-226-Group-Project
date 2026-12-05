@@ -1,40 +1,52 @@
-What I've completed so far:
-- The basic landing page, including the Hero Section, Features Section, and How It Works Section.
-- An interactive Game Event Preview that calculates completed days, missed days, remaining opportunities, earned rewards, and missed rewards.
-- A final reward system demonstration where users can unlock and manually claim rewards after meeting the minimum completion requirement.
-- The Game Library, where users can add, edit, delete, search, and favorite games.
-- Game cover uploads, custom game colors, server information, game currencies, time zones, and daily and weekly reset settings.
-- LocalStorage for saving game information.
-- System, Light, and Dark Mode.
-- Basic responsive design for desktop and mobile devices.
-- Organized HTML, CSS, and JavaScript files with a shared blue-gray theme (#384C65).
+## TaskQuest
+TaskQuest is a productivity and game event tracking website that helps users manage real-life tasks, track in-game activities, monitor deadlines, and record earned rewards in one place.
 
-What we still need to complete:
+### What I've Completed So Far — Sihua
+#### Landing Page and Website Features
+- Created the basic landing page, including the Hero Section, Features Section, and How It Works Section.
+- Created an interactive Game Event Preview that calculates completed days, missed days, remaining opportunities, earned rewards, and missed rewards.
+- Implemented a final reward demonstration where users can unlock and manually claim rewards after meeting the minimum completion requirement.
 
-My Part (Sihua) — Game Event Management
-Create, edit, and delete actual game events.
-Set event start and end dates and times.
-Add real-time event countdowns.
-Customize daily rewards and final rewards.
-Set minimum completion requirements.
-Track missed rewards and event completion.
-Connect the Game Library to the Game Event Management page.
+#### Game Library
+- Add, edit, delete, search, and favorite games.
+- Upload game covers and customize game colors.
+- Set server information, game currencies, time zones, and daily and weekly reset times.
+- Connect each game to its corresponding Game Event Management page.
+- Prevent users from accidentally deleting games with associated events.
 
-Still need — Website Design and User System
-Improve the overall website design and landing page.
-Create the Login and Sign Up pages.
-Implement email and password authentication.
-Create the user profile and settings page.
-Allow users to customize their avatars, backgrounds, and theme colors.
-Create a consistent navigation bar, dashboard sidebar, and mobile navigation.
-Connect the user account system to Supabase.
+#### Game Event Management
+- Create, edit, and delete game events.
+- Set event start and end dates and times.
+- Display real-time event countdowns.
+- Support multiple events for the same game.
+- Upload individual event covers.
+- Support five event types:
+  - Daily Login
+  - Daily Quest
+  - Total Completion
+  - Consecutive Login
+  - One-time Event
+- Customize multiple daily rewards and final rewards.
+- Set minimum completion requirements.
+- Track completed tasks, missed tasks, and remaining completion opportunities.
+- Calculate earned rewards and missed rewards automatically.
+- Unlock final rewards when the minimum completion requirement is met.
+- Allow users to manually confirm final reward claims.
+- Allow users to customize missed-task backfill settings.
+- Allow users to customize reminder behavior after meeting the minimum requirement.
+- Archive, restore, or delete events.
+- Provide reward history and total earned reward data for integration with the Reward History page.
 
-Still need — Productivity and Reward System
-Create the main Dashboard.
-Implement task creation, editing, deletion, and completion.
-Add daily, weekly, and monthly recurring tasks.
-Implement task priorities, deadlines, countdowns, and progress bars.
-Create the Calendar and Weekly Schedule.
-Implement the XP, Level, and Gold systems.
-Create the Reward Shop and Reward History.
-Implement in-app reminders and notifications.
+#### Website Design
+- Implemented System, Light, and Dark Mode.
+- Created a responsive design for desktop and mobile devices.
+- Organized HTML, CSS, and JavaScript files.
+- Used a shared blue-gray theme (#384C65).
+
+#### Used
+- HTML — Website structure
+- CSS — Website styling and responsive design
+- JavaScript — Interactive features and calculations
+- GitHub — Version control and team collaboration
+- GitHub Pages — Planned website deployment
+- Visual Studio Code — Development environment

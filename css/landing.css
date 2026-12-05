@@ -26,7 +26,6 @@
     color: var(--accent-ink);
 
     border-radius: 20px;
-
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 1px;
@@ -34,9 +33,7 @@
 
 .hero h1 {
     font-size: clamp(36px, 6vw, 68px);
-
     letter-spacing: -2px;
-
     margin: 24px 0;
 }
 
@@ -57,10 +54,8 @@
     justify-content: center;
 
     gap: 12px;
-
     margin-top: 28px;
 }
-
 
 /* =========================================
    2. SHARED SECTION STYLES
@@ -75,7 +70,6 @@
 
 .tq-section-heading {
     max-width: 700px;
-
     margin: 0 auto 48px;
 
     text-align: center;
@@ -90,7 +84,6 @@
     color: var(--accent-ink);
 
     border-radius: 30px;
-
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 1.5px;
@@ -98,7 +91,6 @@
 
 .tq-section-heading h2 {
     margin: 20px 0 16px;
-
     color: var(--text-primary);
 
     font-size: clamp(28px, 4vw, 44px);
@@ -108,13 +100,10 @@
 
 .tq-section-heading p {
     margin: 0;
-
     color: var(--text-secondary);
-
     font-size: 17px;
     line-height: 1.7;
 }
-
 
 /* =========================================
    3. FEATURES SECTION
@@ -131,23 +120,17 @@
 
 .tq-feature-card {
     padding: 28px;
-
     background: var(--surface);
 
     border: 1px solid var(--border);
     border-radius: 16px;
 
-    transition:
-        transform 0.25s,
-        border-color 0.25s,
-        box-shadow 0.25s;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
 }
 
 .tq-feature-card:hover {
     transform: translateY(-6px);
-
     border-color: var(--accent-visible);
-
     box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
 }
 
@@ -173,20 +156,17 @@
 
 .tq-feature-card h3 {
     margin: 22px 0 12px;
-
     font-size: 19px;
     color: var(--text-primary);
 }
 
 .tq-feature-card p {
     margin: 0;
-
     font-size: 15px;
     line-height: 1.7;
 
     color: var(--text-secondary);
 }
-
 
 /* =========================================
    4. HOW IT WORKS SECTION
@@ -211,14 +191,11 @@
     border: 1px solid var(--border);
     border-radius: 16px;
 
-    transition:
-        transform 0.25s,
-        border-color 0.25s;
+    transition: transform 0.25s, border-color 0.25s;
 }
 
 .tq-step-card:hover {
     transform: translateY(-5px);
-
     border-color: var(--accent-visible);
 }
 
@@ -227,7 +204,6 @@
 
     top: 24px;
     right: 24px;
-
     font-size: 28px;
     font-weight: bold;
 
@@ -243,7 +219,6 @@
 
     background: var(--accent-soft);
     color: var(--accent-ink);
-
     border-radius: 14px;
 }
 
@@ -254,19 +229,16 @@
 
 .tq-step-card h3 {
     margin: 24px 0 12px;
-
     font-size: 18px;
 }
 
 .tq-step-card p {
     margin: 0;
-
     font-size: 15px;
     line-height: 1.7;
 
     color: var(--text-secondary);
 }
-
 
 /* =========================================
    5. GAME EVENT PREVIEW
@@ -279,7 +251,6 @@
     padding: 32px;
 
     background: var(--surface);
-
     border: 1px solid var(--border);
     border-radius: 20px;
 }
@@ -289,7 +260,6 @@
     align-items: center;
 
     gap: 16px;
-
     margin-bottom: 28px;
 }
 
@@ -299,7 +269,6 @@
 
 .tq-event-header p {
     margin: 0;
-
     color: var(--text-secondary);
     font-size: 14px;
 }
@@ -310,17 +279,14 @@
     align-items: center;
 
     gap: 12px;
-
     margin-bottom: 12px;
 }
 
 #demoProgressBar {
     width: 100%;
     height: 12px;
-
     accent-color: var(--accent-visible);
 }
-
 
 /* Event Days */
 
@@ -331,7 +297,6 @@
         repeat(7, minmax(0, 1fr));
 
     gap: 10px;
-
     margin-top: 24px;
 }
 
@@ -342,7 +307,6 @@
     align-items: center;
 
     min-height: 64px;
-
     padding: 10px 4px;
 
     background: var(--background);
@@ -381,7 +345,6 @@
     font-weight: bold;
 }
 
-
 /* Event Statistics */
 
 .tq-event-stats {
@@ -391,31 +354,24 @@
         repeat(3, minmax(0, 1fr));
 
     gap: 12px;
-
     margin: 24px 0;
 }
 
 .tq-event-stat {
     padding: 16px;
-
     background: var(--background);
-
     border-radius: 12px;
 }
 
 .tq-event-stat span {
     display: block;
-
     font-size: 13px;
-
     color: var(--text-secondary);
 }
 
 .tq-event-stat strong {
     display: block;
-
     margin-top: 8px;
-
     font-size: 24px;
 }
 
@@ -429,7 +385,6 @@
     color: #EF4444;
 }
 
-
 /* Event Messages and Buttons */
 
 #demoEventMessage {
@@ -439,7 +394,6 @@
 
 .tq-claim-button {
     width: 100%;
-
     margin: 8px 0 12px;
     padding: 14px;
 
@@ -448,7 +402,6 @@
 
     border: none;
     border-radius: 10px;
-
     font-weight: 600;
 }
 
@@ -472,13 +425,11 @@
     color: var(--text-secondary);
 }
 
-
 /* =========================================
    6. RESPONSIVE DESIGN
    ========================================= */
 
 @media (max-width: 900px) {
-
     .tq-features-grid {
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
@@ -488,11 +439,9 @@
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
-
 }
 
 @media (max-width: 600px) {
-
     .hero {
         padding: 60px 20px;
     }
@@ -529,7 +478,6 @@
 
     .tq-event-day {
         min-height: 48px;
-
         font-size: 11px;
         padding: 8px 2px;
     }
@@ -542,7 +490,6 @@
         grid-template-columns:
             repeat(2, minmax(0, 1fr));
     }
-
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -551,5 +498,4 @@
     .tq-step-card:hover {
         transform: none;
     }
-
 }
