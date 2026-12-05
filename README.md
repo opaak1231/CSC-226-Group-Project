@@ -1,25 +1,40 @@
-Current tasks that need to be completed:
-Designing the UI of the website // Currently there is no UI I just made a clock -Yannis
-Allow user to add tasks
-Allow user to customize tasks // EX. the user can add an image and rename whatever the task is
-Countdown to task deadline // I made the clock so I will also make the countdown -Yannis
-Allow user to delete or edit existing tasks
-Allow user to choose whether task is repeatable or not // EX. daily log in for game, weekly missions that need to be completed, or one time event that must be done before deadline
-If task is repeatable allow task to re arm itself for the next daily or weekly instance
-Allow user to mark a task as completed
-Overdue tasks // Unsure on how to proceed with this for now
+What I've completed so far:
+- The basic landing page, including the Hero Section, Features Section, and How It Works Section.
+- An interactive Game Event Preview that calculates completed days, missed days, remaining opportunities, earned rewards, and missed rewards.
+- A final reward system demonstration where users can unlock and manually claim rewards after meeting the minimum completion requirement.
+- The Game Library, where users can add, edit, delete, search, and favorite games.
+- Game cover uploads, custom game colors, server information, game currencies, time zones, and daily and weekly reset settings.
+- LocalStorage for saving game information.
+- System, Light, and Dark Mode.
+- Basic responsive design for desktop and mobile devices.
+- Organized HTML, CSS, and JavaScript files with a shared blue-gray theme (#384C65).
 
+What we still need to complete:
 
-For now I believe those are the key components needed for our website to function, any additional suggestions should be shared in the group chat or on this README
-Below I will list some more optional tasks that can make our project better but I do not believe necessary for the completion of our project
-Also if you want to do something just put your name next to it or message the group chat that you are currently working on it. No need to work on something someone else is already working on
+My Part (Sihua) — Game Event Management
+Create, edit, and delete actual game events.
+Set event start and end dates and times.
+Add real-time event countdowns.
+Customize daily rewards and final rewards.
+Set minimum completion requirements.
+Track missed rewards and event completion.
+Connect the Game Library to the Game Event Management page.
 
-Local Storage so user tasks will remain after reopening and closing of site
-For tasks that have multiple components allow for user to check them off one by one rather just singular check for the completion of task
-Some way to show urgency of task as it approaches deadline? // EX. background color of task grows more red?
+Still need — Website Design and User System
+Improve the overall website design and landing page.
+Create the Login and Sign Up pages.
+Implement email and password authentication.
+Create the user profile and settings page.
+Allow users to customize their avatars, backgrounds, and theme colors.
+Create a consistent navigation bar, dashboard sidebar, and mobile navigation.
+Connect the user account system to Supabase.
 
-
-
-
-Completed parts
-Clock created by Yannis
+Still need — Productivity and Reward System
+Create the main Dashboard.
+Implement task creation, editing, deletion, and completion.
+Add daily, weekly, and monthly recurring tasks.
+Implement task priorities, deadlines, countdowns, and progress bars.
+Create the Calendar and Weekly Schedule.
+Implement the XP, Level, and Gold systems.
+Create the Reward Shop and Reward History.
+Implement in-app reminders and notifications.
