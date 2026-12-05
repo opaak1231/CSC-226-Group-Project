@@ -3,90 +3,40 @@
    ========================================= */
 
 (() => {
-    const THEME_KEY = "taskquest-theme";
+    const key = "taskquest-theme";
+    const themes = ["system", "light", "dark"];
+    const button = document.getElementById("themeToggle");
 
-    const themes = [
-        "system",
-        "light",
-        "dark"
-    ];
-
-    const themeButton =
-        document.querySelector("#themeToggle");
-
-    const root = document.documentElement;
-
-    let currentTheme = "system";
-
-    /* Load saved theme */
+    let theme = "system";
 
     try {
-        const savedTheme =
-            localStorage.getItem(THEME_KEY);
-
-        if (themes.includes(savedTheme)) {
-
-            currentTheme = savedTheme;
-        }
-
-    } catch (error) {
-
-        console.warn(
-            "Unable to load theme.",
-            error);
-    }
-
-    /* Apply theme */
+        const saved = localStorage.getItem(key);
+        if (themes.includes(saved)) theme = saved;
+    } catch { }
 
     function applyTheme() {
-        if (currentTheme === "system") {
+        const root = document.documentElement;
+
+        if (theme === "system") {
             root.removeAttribute("data-theme");
         } else {
-            root.dataset.theme = currentTheme;
+            root.dataset.theme = theme;
         }
-        if (themeButton) {
-            themeButton.textContent =
-                "Theme: " +
-                currentTheme.charAt(0).toUpperCase() +
-                currentTheme.slice(1);
+
+        if (button) {
+            button.textContent =
+                "Theme: " + theme[0].toUpperCase() + theme.slice(1);
         }
     }
 
-    /* Save theme */
+    button?.addEventListener("click", () => {
+        theme = themes[(themes.indexOf(theme) + 1) % themes.length];
 
-    function saveTheme() {
         try {
-            localStorage.setItem(
-                THEME_KEY,
-                currentTheme
-            );
-        } catch (error) {
-            console.warn(
-                "Unable to save theme.",
-                error
-            );
-        }
-    }
+            localStorage.setItem(key, theme);
+        } catch { }
 
-    /* Change theme */
-
-    if (themeButton) {
-        themeButton.addEventListener("click", () => {
-            const currentIndex =
-                themes.indexOf(currentTheme);
-
-            const nextIndex =
-                (currentIndex + 1) % themes.length;
-
-            currentTheme = themes[nextIndex];
-
-            applyTheme();
-            saveTheme();
-        });
-    }
-
-    /* Initialize */
-
+        applyTheme();
+    });
     applyTheme();
-    console.log("TaskQuest shared theme is running.");
 })();
