@@ -1049,13 +1049,7 @@
         "change", renderEvents
     );
 
-    // =====================================
-    // LOCAL STORAGE
-    // Paste this inside events.js, just above the comment that says
-    // INITIALIZATION near the bottom of the file.
-    // =====================================
-
-    /* Loads games and events. Returns false if storage is unreadable. */
+    /* Function was not initialized */
 
     function loadData() {
         try {
@@ -1073,8 +1067,6 @@
                 typeof game.name === "string"
             );
 
-            /* R.loadEvents() throws if the saved events are not a list */
-
             events = R.loadEvents();
             storageAvailable = true;
 
@@ -1091,7 +1083,7 @@
         }
     }
 
-    /* Saves the full event list. Returns true when it worked. */
+    /* Function was not initialized */
 
     function saveEvents(nextEvents) {
         try {
@@ -1107,21 +1099,7 @@
         }
     }
 
-    /* Replaces one event (matched by id), saves, and redraws the cards */
 
-    function updateEvent(nextEvent) {
-        const saved = saveEvents(
-            events.map(item =>
-                item.id === nextEvent.id ? nextEvent : item
-            )
-        );
-
-        if (saved) {
-            renderEvents();
-        }
-
-        return saved;
-    }
 
     /* INITIALIZATION */
 
