@@ -1,0 +1,69 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskQuest - Profile</title>
+
+    <link rel="stylesheet" href="../css/mystyle.css">
+    <link rel="stylesheet" href="../css/auth.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a class="brand" href="../index.html">
+            <span class="logo">✓</span>
+            <span>TaskQuest</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="games.html">Game Library</a>
+            <a href="profile.html">Profile</a>
+        </nav>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+            <h1>My Profile</h1>
+            <p>Customize your TaskQuest account.</p>
+
+            <label for="username">Username</label>
+            <input type="text" id="username" placeholder="Enter username">
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="Enter email">
+
+            <label for="avatar">Choose Avatar</label>
+            <select id="avatar">
+                <option value="knight">⚔️ Knight</option>
+                <option value="wizard">🧙 Wizard</option>
+                <option value="dragon">🐉 Dragon</option>
+                <option value="star">⭐ Star</option>
+            </select>
+            <div id="avatarPreview">⚔️</div>
+
+            <label for="theme">Choose Theme</label>
+            <select id="theme">
+                <option value="system">System Default</option>
+                <option value="light">Light</option>
+                <option value="dark">Dark</option>
+            </select>
+
+            <button type="button" class="primary-button">Save Changes</button>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>TaskQuest — Every task is a quest.</p>
+    </footer>
+
+</body>
+</html>
+<script src="../js/profile.js"></script>

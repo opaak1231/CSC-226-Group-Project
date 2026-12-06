@@ -1,0 +1,408 @@
+
+/* Features Section */
+#features {
+    padding: 60px 8%;
+    text-align: center;
+}
+
+#features h2 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+}
+
+.features-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.feature-card {
+    background-color: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    transition: transform 0.2s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+    color: #384C65;
+}
+
+.feature-card p {
+    line-height: 1.6;
+    color: #555;
+}
+
+/* Mobile layout */
+@media (max-width: 600px) {
+    #features {
+        padding: 40px 5%;
+    }
+}
+
+/* FEATURES SECTION */
+
+.tq-section {
+    padding: 70px 8%;
+}
+
+.tq-section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.tq-section-label {
+    color: #6b85a5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.tq-section-heading h2 {
+    font-size: 32px;
+    color: #263b52;
+    margin: 12px 0;
+}
+
+.tq-section-heading p {
+    color: #68788a;
+    font-size: 16px;
+}
+
+/* Feature cards in a grid */
+
+.tq-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.tq-feature-card {
+    background: white;
+    padding: 30px 25px;
+    border-radius: 16px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+    text-align: left;
+    transition: 0.2s ease;
+}
+
+.tq-feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.1);
+}
+
+.tq-feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #edf2f8;
+    color: #384C65;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.tq-feature-card h3 {
+    color: #263b52;
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.tq-feature-card p {
+    color: #68788a;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+/* Smaller screens */
+
+@media (max-width: 900px) {
+    .tq-features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .tq-features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .tq-section {
+        padding: 45px 6%;
+    }
+}
+
+/* HERO HIGHLIGHTS */
+
+.hero-highlights {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-highlight {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.hero-highlight span {
+    font-size: 20px;
+}
+
+.hero-highlight p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #384C65;
+}
+
+@media (max-width: 600px) {
+    .hero-highlights {
+        gap: 15px;
+        flex-direction: column;
+    }
+}
+
+.hero-highlights {
+    display: flex;
+    justify-content: center;
+    gap: 35px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.hero-highlight {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.hero-highlight-icon {
+    width: 45px;
+    height: 45px;
+    background: #e8eef6;
+    color: #384C65;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hero-highlight-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.hero-highlight p {
+    font-size: 14px;
+    font-weight: 600;
+    color: #384C65;
+}
+
+@media (max-width: 600px) {
+    .hero-highlights {
+        flex-direction: column;
+        align-items: center;
+        gap: 18px;
+    }
+}
+
+/* TASKQUEST NEW COLOR THEME */
+
+body {
+    background-color: #F4F5FB;
+    color: #202B45;
+}
+
+/* Navigation */
+.navbar {
+    background-color: #202B45;
+    color: white;
+}
+
+.navbar .brand,
+.navbar .nav-links a {
+    color: white;
+}
+
+.navbar .nav-links a:hover {
+    color: #B9AEFF;
+}
+
+/* Hero section */
+.hero {
+    background: linear-gradient(135deg, #202B45, #384C65);
+    color: white;
+    padding: 90px 8%;
+    border-radius: 0 0 30px 30px;
+}
+
+.hero h1 {
+    color: white;
+}
+
+.hero p {
+    color: #DCDFF0;
+}
+
+.hero .eyebrow {
+    color: #B9AEFF;
+}
+
+/* Buttons */
+.primary-button {
+    background-color: #8B7CF6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 12px 22px;
+    text-decoration: none;
+    transition: 0.2s ease;
+}
+
+.primary-button:hover {
+    background-color: #7665E8;
+    transform: translateY(-2px);
+}
+
+/* Section headings */
+.tq-section-heading h2 {
+    color: #202B45;
+}
+
+.tq-section-heading p {
+    color: #68748B;
+}
+
+.tq-section-label {
+    color: #8B7CF6;
+}
+
+/* Feature cards */
+.tq-feature-card,
+.tq-step-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E4E3F2;
+    border-radius: 16px;
+    box-shadow: 0 5px 18px rgba(32, 43, 69, 0.06);
+}
+
+.tq-feature-card h3,
+.tq-step-card h3 {
+    color: #202B45;
+}
+
+.tq-feature-card p,
+.tq-step-card p {
+    color: #68748B;
+}
+
+/* Feature icons */
+.tq-feature-icon,
+.tq-step-icon {
+    background-color: #EAE7FF;
+    color: #7868E8;
+    border-radius: 14px;
+}
+
+/* How it works numbers */
+.tq-step-number {
+    color: #8B7CF6;
+}
+
+/* Event preview */
+.tq-event-demo {
+    background-color: white;
+    border: 1px solid #E4E3F2;
+    border-radius: 18px;
+    box-shadow: 0 5px 18px rgba(32, 43, 69, 0.06);
+}
+
+/* Footer */
+footer {
+    background-color: #202B45;
+    color: white;
+    padding: 25px;
+    text-align: center;
+}
+/* HOME PAGE DARK THEME */
+
+html[data-theme="dark"] body {
+    background-color: #151C2B;
+    color: #FFFFFF;
+}
+
+/* Section headings */
+html[data-theme="dark"] .tq-section-heading h2 {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .tq-section-heading p {
+    color: #C1C9D8;
+}
+
+/* Feature cards */
+html[data-theme="dark"] .tq-feature-card {
+    background-color: #222D42;
+    border-color: #384C65;
+}
+
+html[data-theme="dark"] .tq-feature-card h3 {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .tq-feature-card p {
+    color: #C1C9D8;
+}
+
+/* Feature icons */
+html[data-theme="dark"] .tq-feature-icon {
+    background-color: #384C65;
+    color: #DCD7FF;
+}
+
+/* Hero highlights */
+html[data-theme="dark"] .hero-highlight p {
+    color: #FFFFFF;
+}
+
+html[data-theme="dark"] .hero-highlight-icon {
+    background-color: #384C65;
+    color: #DCD7FF;
+}
+
+/* Event preview */
+html[data-theme="dark"] .tq-event-demo {
+    background-color: #222D42;
+    border-color: #384C65;
+    color: #FFFFFF;
+}
+
+/* How it works cards */
+html[data-theme="dark"] .tq-step-card {
+    background-color: #222D42;
+    border-color: #384C65;
+}
+
+html[data-theme="dark"] .tq-step-card h3,
+html[data-theme="dark"] .tq-step-card p {
+    color: #FFFFFF;
+}
+
+/* Section background */
+html[data-theme="dark"] #features,
+html[data-theme="dark"] #how-it-works {
+    background-color: #151C2B;
+}
