@@ -1,3 +1,5 @@
+/*活动页面设计*/
+
 /*TASKQUEST GAME EVENT MANAGEMENT*/
 
 .ev-main {
@@ -476,5 +478,69 @@
 @media (prefers-reduced-motion: reduce) {
     .ev-progress-bar {
         transition: none;
+    }
+}
+
+/* Interactive event days */
+
+.ev-days {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    gap: 6px;
+}
+
+.ev-days .ev-day {
+    min-height: 48px;
+    padding: 8px 4px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+/* Completed */
+
+.ev-days .completed {
+    background: #DCFCE7;
+    color: #166534;
+    border: 1px solid #86EFAC;
+}
+
+/* Missed */
+
+.ev-days .missed {
+    background: #FEE2E2;
+    color: #991B1B;
+    border: 1px solid #FCA5A5;
+}
+
+/* Pending / Upcoming */
+
+.ev-days .upcoming {
+    background: var(--background);
+    color: var(--text-secondary);
+}
+
+/* DEMO: Today's task */
+
+.ev-days .current {
+    background: #C0C9D8;
+    color: #384C65;
+    border: 1px solid #384C65;
+}
+
+.ev-days .ev-day:not(:disabled):hover {
+    transform: translateY(-2px);
+    filter: brightness(0.95);
+}
+
+.ev-days .ev-day:disabled {
+    cursor: default;
+}
+
+@media (max-width: 600px) {
+    .ev-days {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 }
