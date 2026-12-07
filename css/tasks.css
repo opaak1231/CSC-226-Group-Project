@@ -125,15 +125,15 @@
     border-radius: 14px;
 }
 
-.tk-task.priority-high {
+.tk-task.priority-High {
     border-left-color: red;
 }
 
-.tk-task.priority-medium {
+.tk-task.priority-Medium {
     border-left-color: orange;
 }
 
-.tk-task.priority-low {
+.tk-task.priority-Low {
     border-left-color: var(--accent-visible);
 }
 
