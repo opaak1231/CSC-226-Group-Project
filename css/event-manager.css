@@ -1,5 +1,3 @@
-/*活动页面设计*/
-
 /*TASKQUEST GAME EVENT MANAGEMENT*/
 
 .ev-main {
@@ -109,7 +107,7 @@
     border: 1px solid var(--border, #E4E4E7);
     border-radius: 10px;
     background: var(--surface, #FFFFFF);
-    color: var(--text, #18181B);
+    color: var(--text-primary, #18181B);
     font: inherit;
 }
 
@@ -202,7 +200,7 @@
 
 .ev-countdown {
     padding: 14px;
-    background: var(--bg, #F5F6FA);
+    background: var(--background, #F5F6FA);
     border-radius: 10px;
     text-align: center;
     font-weight: 600;
@@ -236,8 +234,8 @@
     padding: 8px 2px;
     min-height: 42px;
     font-size: 12px;
-    background: var(--bg, #F5F6FA);
-    color: var(--text, #18181B);
+    background: var(--background, #F5F6FA);
+    color: var(--text-primary, #18181B);
 }
 
 .ev-days .completed {
@@ -288,7 +286,7 @@
     display: grid;
     gap: 8px;
     padding: 16px;
-    background: var(--bg, #F5F6FA);
+    background: var(--background, #F5F6FA);
     border: 1px solid var(--border, #E4E4E7);
     border-radius: 12px;
 }
@@ -325,7 +323,7 @@
     border: 1px solid var(--border, #E4E4E7);
     border-radius: 18px;
     background: var(--surface, #FFFFFF);
-    color: var(--text, #18181B);
+    color: var(--text-primary, #18181B);
 }
 
 .ev-dialog::backdrop {
