@@ -1,5 +1,4 @@
 /*创建，修改，删除，保存活动以及倒计时 */
-
 /* =========================================
    TASKQUEST GAME EVENT MANAGEMENT
    ========================================= */
@@ -1048,6 +1047,70 @@
     $("filterStatus").addEventListener(
         "change", renderEvents
     );
+
+    /* Function was not initialized */
+
+    function loadData() {
+        try {
+            const savedGames = JSON.parse(
+                localStorage.getItem(GAME_KEY) || "[]"
+            );
+
+            if (!Array.isArray(savedGames)) {
+                throw new Error("Invalid game storage.");
+            }
+
+            games = savedGames.filter(game =>
+                game &&
+                typeof game.id === "string" &&
+                typeof game.name === "string"
+            );
+
+            events = R.loadEvents();
+            storageAvailable = true;
+
+            return true;
+        } catch (error) {
+            games = [];
+            events = [];
+            storageAvailable = false;
+
+            status("Unable to load saved games and events.");
+            console.error(error);
+
+            return false;
+        }
+    }
+
+    /* Function was not initialized */
+
+    function saveEvents(nextEvents) {
+        try {
+            localStorage.setItem(EVENT_KEY, JSON.stringify(nextEvents));
+            events = nextEvents;
+
+            return true;
+        } catch (error) {
+            status("Unable to save events. Browser storage may be full.");
+            console.error(error);
+
+            return false;
+        }
+    }
+
+    /* Function was not defined */
+    function updateEvent(updatedEvent) {
+        const nextEvents = events.map(item =>
+            item.id === updatedEvent.id ? updatedEvent : item
+        );
+
+        if (!saveEvents(nextEvents)) return false;
+
+        renderEvents();
+        return true;
+    }
+
+
 
     /* INITIALIZATION */
 
