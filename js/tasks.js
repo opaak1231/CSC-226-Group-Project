@@ -41,7 +41,7 @@ function makeId() {
 function load(key) {
     try {
         return JSON.parse(localStorage.getItem(key)) || [];
-    } catch (error) { 
+    } catch (error) {
         return [];
     }
 }
@@ -250,7 +250,7 @@ function completeTask(id) {
 
     const history = load(REWARD_KEY);
     history.unshift({
-        id: makeId(), 
+        id: makeId(),
         title: task.title,
         gameId: task.gameId,
         gameName: gameName(task.gameId),
@@ -358,7 +358,7 @@ taskForm.addEventListener("submit", function (event) {
     });
 
     const task = {
-        id: existing ? existing.id : makeId(), 
+        id: existing ? existing.id : makeId(),
         title: taskTitle.value.trim(),
         gameId: taskGame.value,
         priority: taskPriority.value,
@@ -432,4 +432,8 @@ function updateTime() {
         "has-overdue", overdueCount > 0
     );
 }
+// Initialization
+fillGameDropdowns();
+render();
+
 setInterval(updateTime, 1000);
