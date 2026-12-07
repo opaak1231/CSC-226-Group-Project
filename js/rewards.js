@@ -18,7 +18,7 @@ function load(key) {
     }
 }
 
-// Gets event rewards 
+// Loads event rewards 
 function loadEventRewards() {
     if (!window.EventRewards) return [];
 
