@@ -1,5 +1,6 @@
 const REWARD_KEY = "taskquest-rewards-v1";
 const GAME_KEY = "taskquest-games-v1";
+const CLEARED_KEY = "taskquest-events-cleared-v1"
 
 // Page elements
 const historyGame = document.getElementById("historyGame");
@@ -13,6 +14,36 @@ function load(key) {
     try {
         return JSON.parse(localStorage.getItem(key)) || [];
     } catch {
+        return [];
+    }
+}
+
+// Gets event rewards 
+function loadEventRewards() {
+    if (!window.EventRewards) return [];
+
+    try {
+        const rows = window.EventRewards.history();
+        const clearedAt = Number(localStorage.getItem(CLEARED_KEY)) || 0;
+        const converted = [];
+ 
+        for (let i = 0; i < rows.length; i++) {
+            const row = rows[i];
+ 
+            if (row.status !== "earned") continue;
+            if (new Date(row.date).getTime() <= clearedAt) continue;
+ 
+            converted.push({
+                id: row.id,
+                title: row.source,
+                gameId: row.gameId,
+                rewards: [{ category: row.rewardName, amount: row.amount }],
+                completedAt: row.date,
+                fromEvent: true
+            });
+        }
+        return converted;
+    } catch (error) {
         return [];
     }
 }
@@ -33,7 +64,7 @@ function fillGameDropdown() {
 
 // Show the history list and the totals
 function render() {
-    let history = load(REWARD_KEY);
+    let history = load(REWARD_KEY).concat(loadEventRewards());
 
     if (historyGame.value !== "all") {
         history = history.filter(entry => entry.gameId === historyGame.value); 
@@ -75,8 +106,10 @@ function render() {
             .map(r => "+" + r.amount + " " + r.category)
             .join(" · ");
 
+        const tag = entry.fromEvent ? "[Event] " : "[Task] ";
+
         item.textContent =
-            entry.title + " — " +
+            tag + entry.title + " — " +
             new Date(entry.completedAt).toLocaleString() +
             " — " + rewardText;
 
@@ -88,8 +121,9 @@ function render() {
 
 // Clear history
 clearButton.addEventListener("click", () => {
-    if (confirm("Clear your task rewards history? This cannot be undone.")) {
+    if (confirm("Clear your rewards history? This cannot be undone.")) {
         localStorage.setItem(REWARD_KEY, "[]");
+        localStorage.setItem(CLEARED_KEY, String(Date.now()));
         statusText.textContent = "History cleared.";
         render();
     }

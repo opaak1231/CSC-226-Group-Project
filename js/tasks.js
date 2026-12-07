@@ -156,6 +156,8 @@ function render() {
     $("completedCount").textContent = completed;
     $("overdueCount").textContent = overdue;
     $("overdueCount").classList.toggle("has-overdue", overdue > 0);
+
+    updateTime();
 }
 
 function makeButton(className, text, onClick) {
@@ -202,6 +204,13 @@ function makeTaskItem(task) {
 
     body.appendChild(title);
     body.appendChild(meta);
+
+    if (task.deadline && !task.completed) {
+        const countdown = document.createElement("p");
+        countdown.className = "tk-countdown";
+        countdown.dataset.deadline = task.deadline;
+        body.appendChild(countdown);
+    }
 
     if (task.notes) {
         const notes = document.createElement("p");
@@ -397,6 +406,28 @@ filterTasks.addEventListener("change", render);
 filterGame.addEventListener("change", render);
 sortTasks.addEventListener("change", render);
 
+// Updates time as deadline approaches 
+function updateTime() {
+    if (!window.EventRewards) return;
+
+    const countdown = document.querySelectorAll(".tk-countdown");
+
+    for (let i = 0; i < countdown.length; i++) {
+        const el = countdown[i];
+        const deadline = new Date(el.dataset.deadline).getTime()
+
+        if (deadline < Date.now()) {
+            el.textContent = "Overdue";
+            el.classList.add("overdue");
+        } else {
+            el.textContent = "Time left: " + window.EventRewards.countdown(deadline);
+            el.classList.remove("overdue");
+        }
+    }
+}
+
 if (window.lucide) window.lucide.createIcons();
 fillGameDropdowns();
 render();
+updateTime();
+setInterval(updateTime, 1000);

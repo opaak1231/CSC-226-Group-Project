@@ -191,6 +191,17 @@
     overflow-wrap: anywhere;
 }
 
+.tk-countdown {
+    margin: 8px 0 0;
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    color: var(--accent-visible);
+}
+
+.tk-countdown.overdue {
+    color: var(--danger);
+}
+
 .tk-actions {
     display: flex;
     gap: 8px;

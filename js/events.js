@@ -1099,6 +1099,18 @@
         }
     }
 
+    /* Function was not defined */
+    function updateEvent(updatedEvent) {
+        const nextEvents = events.map(item =>
+            item.id === updatedEvent.id ? updatedEvent : item
+        );
+
+        if (!saveEvents(nextEvents)) return false;
+
+        renderEvents();
+        return true;
+    }
+
 
 
     /* INITIALIZATION */
