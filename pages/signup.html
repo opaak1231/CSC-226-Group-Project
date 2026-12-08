@@ -27,7 +27,8 @@
 
     <main class="auth-container">
 
-        <form class="auth-card">
+        <form class="auth-card" id="signup-form">
+
             <h1>Create Account</h1>
             <p>Start your TaskQuest journey!</p>
 
@@ -40,9 +41,52 @@
             <label for="password">Password</label>
             <input type="password" id="password" placeholder="Create a password" required>
 
-            <button type="submit" class="primary-button">Sign Up</button>
+<h3>Choose Your Avatar</h3>
 
-            <p>Already have an account? <a href="login.html">Log In</a></p>
+<div class="avatar-options">
+
+    <label class="avatar-choice">
+        <input type="radio" name="avatar" value="knight" checked>
+        <span>🛡️</span>
+        <p>Knight</p>
+    </label>
+
+    <label class="avatar-choice">
+        <input type="radio" name="avatar" value="dragon">
+        <span>🐉</span>
+        <p>Dragon</p>
+    </label>
+
+    <label class="avatar-choice">
+        <input type="radio" name="avatar" value="wizard">
+        <span>🧙</span>
+        <p>Wizard</p>
+    </label>
+
+</div>
+<h3>Character Preview</h3>
+
+<div class="character-preview" id="character-preview">
+    <span id="preview-avatar">🛡️</span>
+    <p id="preview-name">Your Character</p>
+</div>
+
+
+<label for="theme">Choose Your Theme</label>
+
+<select id="theme">
+    <option value="system">System Default</option>
+    <option value="light">Light Mode</option>
+    <option value="dark">Dark Mode</option>
+</select>
+            <button type="submit" class="primary-button">
+                Sign Up
+            </button>
+
+            <p>Already have an account?
+                <a href="login.html">Log In</a>
+            </p>
+
         </form>
 
     </main>
@@ -50,6 +94,8 @@
     <footer>
         <p>TaskQuest — Every task is a quest.</p>
     </footer>
+
+    <script src="../js/signup.js"></script>
 
 </body>
 </html>
