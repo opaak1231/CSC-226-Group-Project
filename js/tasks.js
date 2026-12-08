@@ -41,7 +41,7 @@ function makeId() {
 function load(key) {
     try {
         return JSON.parse(localStorage.getItem(key)) || [];
-    } catch (error) { 
+    } catch (error) {
         return [];
     }
 }
@@ -250,7 +250,7 @@ function completeTask(id) {
 
     const history = load(REWARD_KEY);
     history.unshift({
-        id: makeId(), 
+        id: makeId(),
         title: task.title,
         gameId: task.gameId,
         gameName: gameName(task.gameId),
@@ -358,7 +358,7 @@ taskForm.addEventListener("submit", function (event) {
     });
 
     const task = {
-        id: existing ? existing.id : makeId(), 
+        id: existing ? existing.id : makeId(),
         title: taskTitle.value.trim(),
         gameId: taskGame.value,
         priority: taskPriority.value,
@@ -408,26 +408,32 @@ sortTasks.addEventListener("change", render);
 
 // Updates time as deadline approaches 
 function updateTime() {
-    if (!window.EventRewards) return;
+    const now = Date.now();
 
-    const countdown = document.querySelectorAll(".tk-countdown");
+    document.querySelectorAll(".tk-countdown").forEach(el => {
+        const deadline = new Date(el.dataset.deadline).getTime();
+        const overdue = deadline <= now;
 
-    for (let i = 0; i < countdown.length; i++) {
-        const el = countdown[i];
-        const deadline = new Date(el.dataset.deadline).getTime()
+        el.textContent = overdue
+            ? "Overdue"
+            : "Time left: " + EventRewards.countdown(deadline, now);
 
-        if (deadline < Date.now()) {
-            el.textContent = "Overdue";
-            el.classList.add("overdue");
-        } else {
-            el.textContent = "Time left: " + window.EventRewards.countdown(deadline);
-            el.classList.remove("overdue");
-        }
-    }
+        el.classList.toggle("overdue", overdue);
+    });
+
+    const overdueCount = tasks.filter(task =>
+        !task.completed && task.deadline &&
+        new Date(task.deadline).getTime() <= now
+    ).length;
+
+    $("overdueCount").textContent = overdueCount;
+
+    $("overdueCount").classList.toggle(
+        "has-overdue", overdueCount > 0
+    );
 }
-
-if (window.lucide) window.lucide.createIcons();
+// Initialization
 fillGameDropdowns();
 render();
-updateTime();
+
 setInterval(updateTime, 1000);

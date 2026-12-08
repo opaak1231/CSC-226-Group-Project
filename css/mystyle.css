@@ -245,9 +245,7 @@ textarea:focus-visible {
     outline-offset: 3px;
 }
 
-/* =========================================
-   8. FOOTER
-   ========================================= */
+/* 8. FOOTER*/
 
 footer {
     padding: 24px;
@@ -264,9 +262,7 @@ footer p {
     font-size: 14px;
 }
 
-/* =========================================
-   9. RESPONSIVE DESIGN
-   ========================================= */
+/* 9. RESPONSIVE DESIGN */
 
 @media (max-width: 900px) {
     .navbar {
@@ -315,5 +311,27 @@ footer p {
     *::after {
         transition: none !important;
         animation: none !important;
+    }
+}
+
+.navbar {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .nav-links a {
+        font-size: 13px;
     }
 }

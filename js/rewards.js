@@ -6,8 +6,8 @@ const CLEARED_KEY = "taskquest-events-cleared-v1"
 const historyGame = document.getElementById("historyGame");
 const historySummary = document.getElementById("historySummary");
 const historyGroups = document.getElementById("historyGroups");
-const clearButton = document.getElementById("clearHistory");
 const statusText = document.getElementById("rewardStatus");
+const clearButton = document.getElementById("clearHistory");
 
 // Saved data
 function load(key) {
@@ -26,13 +26,13 @@ function loadEventRewards() {
         const rows = window.EventRewards.history();
         const clearedAt = Number(localStorage.getItem(CLEARED_KEY)) || 0;
         const converted = [];
- 
+
         for (let i = 0; i < rows.length; i++) {
             const row = rows[i];
- 
+
             if (row.status !== "earned") continue;
             if (new Date(row.date).getTime() <= clearedAt) continue;
- 
+
             converted.push({
                 id: row.id,
                 title: row.source,
@@ -67,22 +67,42 @@ function render() {
     let history = load(REWARD_KEY).concat(loadEventRewards());
 
     if (historyGame.value !== "all") {
-        history = history.filter(entry => entry.gameId === historyGame.value); 
+        history = history.filter(entry => entry.gameId === historyGame.value);
     }
 
     history.sort((a, b) => new Date(b.completedAt) - new Date(a.completedAt));
 
-    const totals = {};
+    const totals = new Map();
+    const games = load(GAME_KEY);
+
     history.forEach(entry => {
+        const gameName = games.find(
+            g => g.id === entry.gameId
+        )?.name || (entry.gameId ? "Deleted game" : "General");
+
         (entry.rewards || []).forEach(reward => {
-            totals[reward.category] = (totals[reward.category] || 0) + reward.amount;
+            const key = JSON.stringify([
+                entry.gameId || "",
+                reward.category.trim().toLowerCase()
+            ]);
+
+            if (!totals.has(key)) {
+                totals.set(key, {
+                    label: `${gameName}: ${reward.category}`,
+                    amount: 0
+                });
+            }
+
+            totals.get(key).amount += Number(reward.amount);
         });
     });
 
-    const totalText = Object.entries(totals)
-        .map(([category, amount]) => amount + " " + category)
+    const totalText = [...totals.values()]
+        .map(r => `${r.label} — ${r.amount}`)
         .join(" · ");
 
+    historySummary.textContent =
+        "Total earned: " + (totalText || "Nothing earned yet");
     historySummary.textContent = "Total earned: " + (totalText || "Nothing earned yet");
 
     historyGroups.innerHTML = "";
@@ -102,24 +122,26 @@ function render() {
         const item = document.createElement("li");
         item.className = "rw-history-item";
 
+        const gameName = games.find(
+            g => g.id === entry.gameId
+        )?.name || (entry.gameId ? "Deleted game" : "General");
+
         const rewardText = (entry.rewards || [])
-            .map(r => "+" + r.amount + " " + r.category)
+            .map(r => `+${r.amount} ${r.category}`)
             .join(" · ");
 
-        const tag = entry.fromEvent ? "[Event] " : "[Task] ";
+        const tag = entry.fromEvent ? "[Event]" : "[Task]";
 
-        item.textContent =
-            tag + entry.title + " — " +
-            new Date(entry.completedAt).toLocaleString() +
-            " — " + rewardText;
+        item.textContent = `${tag} ${gameName} — ${entry.title} — ` +
+            `${new Date(entry.completedAt).toLocaleString()} — ` +
+            rewardText;
 
-        list.appendChild(item);
+        list.append(item);
     });
 
-    historyGroups.appendChild(list);
+    historyGroups.append(list);
 }
 
-// Clear history
 clearButton.addEventListener("click", () => {
     if (confirm("Clear your rewards history? This cannot be undone.")) {
         localStorage.setItem(REWARD_KEY, "[]");

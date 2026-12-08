@@ -564,35 +564,66 @@
 
     /* COMPLETE OR BACKFILL AN OPPORTUNITY */
 
-    function canComplete(event, slot, now = Date.now()) {
+    function canEditSlot(event, slot, now = Date.now()) {
         return !event.archived &&
-            !event.records[slot.id] &&
+            !event.claimedAt &&
             now >= slot.start &&
             (now < slot.end || event.allowBackfill);
     }
 
-    function completeSlot(eventId, slotId) {
+    function canComplete(event, slot, now = Date.now()) {
+        return canEditSlot(event, slot, now) &&
+            !event.records[slot.id]?.completedAt;
+    }
+
+    function setSlotStatus(eventId, slotId, state) {
         const event = events.find(e => e.id === eventId);
         const slot = event?.slots.find(s => s.id === slotId);
 
-        if (!slot || !canComplete(event, slot)) return;
+        if (!slot || !canEditSlot(event, slot)) return;
 
-        const now = Date.now();
-        const backfilled = now >= slot.end;
+        const records = { ...event.records };
+        const now = new Date().toISOString();
 
-        if (backfilled && !confirm("Confirm past completion?")) return;
+        if (state === "completed") {
+            records[slotId] = {
+                status: "completed",
+                completedAt: now,
+                backfilled: Date.now() >= slot.end
+            };
+        } else if (state === "missed") {
+            records[slotId] = {
+                status: "missed",
+                updatedAt: now
+            };
+        } else {
+            delete records[slotId];
+        }
 
         updateEvent({
             ...event,
-            records: {
-                ...event.records,
-                [slotId]: {
-                    completedAt: new Date(now).toISOString(),
-                    backfilled
-                }
-            }
+            records
         });
     }
+
+    function completeSlot(eventId, slotId) {
+        setSlotStatus(eventId, slotId, "completed");
+    }
+
+    function toggleSlot(eventId, slotId) {
+        const event = events.find(e => e.id === eventId);
+        if (!event) return;
+
+        const record = event.records[slotId];
+        const next = record?.completedAt
+            ? "missed"
+            : record?.status === "missed"
+                ? "pending"
+                : "completed";
+
+        setSlotStatus(eventId, slotId, next);
+    }
+
 
     /* MANUAL FINAL REWARD CLAIM */
 
@@ -779,27 +810,49 @@
         );
 
         // Daily completion buttons.
+
+        const legend = element(
+            "p",
+            "ev-help",
+            "✓ Completed · × Missed · — Pending"
+        );
+
+        content.append(legend);
+
         const days = element("div", "ev-days");
 
         event.slots.forEach((slot, index) => {
             const state = result.states[index];
+
             const symbol = state === "completed"
                 ? " ✓"
-                : state === "missed" ? " ×" : "";
+                : state === "missed"
+                    ? " ×"
+                    : " —";
 
             const dayButton = button(
                 slot.label + symbol,
-                () => completeSlot(event.id, slot.id),
+                () => toggleSlot(event.id, slot.id),
                 `ev-day ${state}`
             );
 
-            dayButton.disabled = !canComplete(event, slot);
-            dayButton.title = R.isDaily(event.type)
-                ? `${slot.id} — ${state}`
-                : `${slot.label} — ${state}`;
+            dayButton.disabled = !canEditSlot(event, slot);
+
+            dayButton.title = `${slot.label} — ${state}`;
+
             days.append(dayButton);
         });
+
         content.append(days);
+
+        content.append(
+            element(
+                "p",
+                "ev-help",
+                "Click an available day to change its status."
+            )
+        );
+
 
         // Rewards per completion.
         if (event.dailyRewards.length) {
@@ -828,24 +881,38 @@
 
             if (event.claimedAt) {
                 message = "Final reward claimed.";
+
             } else if (result.unlocked) {
-                message = "Final reward ready to claim.";
-            } else if (Date.now() >= event.endAt) {
-                message = event.allowBackfill
-                    ? "Event ended. Eligible past completions may be recorded."
-                    : "Final reward requirement was not met.";
+                message =
+                    "Congratulations! Your final reward is ready to claim.";
+
             } else if (event.type === "consecutive") {
-                message = `Reach a streak of ${event.required} days.`;
+                message =
+                    `Reach a streak of ${event.required} days. ` +
+                    `Longest streak: ${result.longestStreak}.`;
+
+            } else if (!result.achievable) {
+                message = event.allowBackfill
+                    ? "Record eligible past completions to reach the requirement."
+                    : "Not enough remaining opportunities to unlock the final reward.";
+
             } else {
-                message = `Complete ${result.needed} more opportunities.`;
+                message =
+                    `Complete ${result.needed} more day(s). ` +
+                    `You can miss up to ${result.allowedMisses} more day(s).`;
             }
+
 
             finalBox.append(
                 element("p", "ev-help", message)
             );
 
             const claim = button(
-                event.claimedAt ? "Reward Claimed" : "Claim Final Reward",
+                event.claimedAt
+                    ? "Reward Claimed"
+                    : result.unlocked
+                        ? "Claim Final Reward"
+                        : "Final Reward Locked",
                 () => claimReward(event.id),
                 "ev-primary"
             );
@@ -877,7 +944,10 @@
             "ev-primary"
         );
 
-        complete.disabled = !currentSlot || event.archived;
+        complete.disabled =
+            !currentSlot ||
+            event.archived ||
+            Boolean(event.claimedAt);
         content.append(complete);
 
         // In-site reminder.

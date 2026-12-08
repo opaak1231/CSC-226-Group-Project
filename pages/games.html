@@ -2,7 +2,6 @@
 <html lang="en">
 
 <head>
-
     <meta charset="UTF-8">
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,94 +17,57 @@
 
     <script src="../js/mymain.js" defer></script>
     <script src="../js/games.js" defer></script>
-
 </head>
 
 <body>
-
     <!-- NAVIGATION -->
 
     <header class="navbar">
-
         <a class="brand" href="../index.html">
-            <span class="logo" aria-hidden="true">✓</span>
+            <span class="logo">✓</span>
             <span>TaskQuest</span>
         </a>
 
         <nav class="nav-links">
-
             <a href="../index.html">Home</a>
-
-            <a href="../index.html#features">
-                Features
-            </a>
-
-            <a href="../index.html#how-it-works">
-                How It Works
-            </a>
-
-            <a href="./games.html" aria-current="page">
-                Game Library
-            </a>
-
-            <a href="./events.html">
-                Game Events
-            </a>
-
-            <a href="./tasks.html">
-                Tasks
-            </a>
-
-            <a href="./rewards.html">
-                Rewards
-            </a>
-
+            <a href="./games.html">Game Library</a>
+            <a href="./events.html">Game Events</a>
+            <a href="./tasks.html">Tasks</a>
+            <a href="./rewards.html">Rewards</a>
+            <a href="./profile.html">Profile</a>
+            <a href="./login.html">Log In</a>
+            <a href="./signup.html">Sign Up</a>
         </nav>
 
         <button id="themeToggle" type="button">
             Theme: System
         </button>
-
     </header>
-
-
 
     <!-- MAIN CONTENT -->
 
     <main class="gl-main">
-
         <p class="gl-breadcrumb">
             Workspace / Games
         </p>
 
-
         <!-- PAGE HEADING -->
 
         <div class="gl-heading">
-
             <div>
-
                 <h1>Game Library</h1>
-
                 <p>Your games. Your adventures.</p>
-
             </div>
 
             <button id="addGameButton" class="gl-primary" type="button">
-
                 <i data-lucide="plus"></i>
-
                 Add Game
-
             </button>
-
         </div>
-
 
         <!-- STATISTICS -->
 
         <section class="gl-stats">
-
             <article class="gl-stat">
 
                 <span>Total Games</span>
@@ -124,48 +86,34 @@
                 <span>Favorite Games</span>
 
                 <strong id="favoriteGames">0</strong>
-
             </article>
 
         </section>
 
-
         <!-- SEARCH AND FILTER -->
 
         <div class="gl-toolbar">
-
             <div class="gl-search">
-
                 <i data-lucide="search"></i>
-
                 <input type="search" id="searchGames" placeholder="Search games..." aria-label="Search games">
-
             </div>
 
             <select id="filterGames" aria-label="Filter games">
-
                 <option value="all">All Games</option>
-
                 <option value="favorites">
                     Favorites
                 </option>
-
             </select>
-
         </div>
-
 
         <!-- GAME CARDS -->
 
         <section id="gameGrid" class="gl-grid" aria-label="Game library">
-
         </section>
-
         <p id="gameStatus" class="gl-status" role="status">
         </p>
 
     </main>
-
 
     <!-- ADD / EDIT GAME DIALOG -->
 
@@ -183,11 +131,9 @@
 
         </div>
 
-
         <form id="gameForm">
 
             <input type="hidden" id="gameId">
-
 
             <!-- GAME COVER -->
 
@@ -211,7 +157,6 @@
 
             </div>
 
-
             <!-- GAME INFORMATION -->
 
             <div class="gl-form-grid">
@@ -226,7 +171,6 @@
 
                 </div>
 
-
                 <div class="gl-field">
 
                     <label for="gameServer">
@@ -237,7 +181,6 @@
 
                 </div>
 
-
                 <div class="gl-field">
 
                     <label for="gameCurrency">
@@ -247,7 +190,6 @@
                     <input type="text" id="gameCurrency" maxlength="60" placeholder="Primogems, Gold...">
 
                 </div>
-
 
                 <div class="gl-field">
 
@@ -285,8 +227,8 @@
                             Los Angeles
                         </option>
 
-                        <option value="Asia/Beijing">
-                            Beijing
+                        <option value="Asia/Shanghai">
+                            Shanghai
                         </option>
 
                         <option value="Asia/Tokyo">
@@ -301,7 +243,6 @@
 
                 </div>
 
-
                 <div class="gl-field">
 
                     <label for="dailyReset">
@@ -312,7 +253,6 @@
 
                 </div>
 
-
                 <div class="gl-field">
 
                     <label for="weeklyReset">
@@ -320,7 +260,6 @@
                     </label>
 
                     <select id="weeklyReset">
-
                         <option>Monday</option>
                         <option>Tuesday</option>
                         <option>Wednesday</option>
@@ -328,11 +267,8 @@
                         <option>Friday</option>
                         <option>Saturday</option>
                         <option>Sunday</option>
-
                     </select>
-
                 </div>
-
 
                 <div class="gl-field">
 
@@ -343,9 +279,7 @@
                     <input type="color" id="gameColor" value="#384C65">
 
                 </div>
-
             </div>
-
 
             <!-- NOTES -->
 
@@ -359,7 +293,6 @@
 
             </div>
 
-
             <!-- FAVORITE -->
 
             <label class="gl-checkbox">
@@ -370,33 +303,23 @@
 
             </label>
 
-
             <p id="formMessage" class="gl-form-message" role="alert">
             </p>
-
 
             <!-- FORM BUTTONS -->
 
             <div class="gl-form-actions">
 
                 <button id="cancelGameButton" type="button">
-
                     Cancel
-
                 </button>
 
                 <button id="saveGameButton" class="gl-primary" type="submit">
-
                     Save Game
-
                 </button>
-
             </div>
-
         </form>
-
     </dialog>
-
 
     <!-- FOOTER -->
 

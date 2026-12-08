@@ -106,11 +106,17 @@ window.EventRewards = (() => {
 
     // 4. Calculate progress and rewards
     function calculate(e, now = Date.now()) {
-        const states = e.slots.map(s =>
-            e.records[s.id] ? "completed" :
-                now >= s.end ? "missed" :
-                    now < s.start ? "upcoming" : "current"
-        );
+        const states = e.slots.map(s => {
+            const record = e.records[s.id];
+
+            if (record?.status === "missed") return "missed";
+            if (record?.completedAt) return "completed";
+
+            if (now >= s.end) return "missed";
+            if (now < s.start) return "upcoming";
+
+            return "current";
+        });
 
         const completed = states.filter(s => s === "completed").length;
         const missed = states.filter(s => s === "missed").length;
@@ -126,6 +132,20 @@ window.EventRewards = (() => {
         const progress = e.type === "consecutive"
             ? longestStreak : completed;
         const unlocked = progress >= e.required;
+        const needed = Math.max(0, e.required - progress);
+
+        const possibleStreak = states.join(",")
+            .split("missed")
+            .reduce((max, part) => {
+                const count = part.split(",").filter(Boolean).length;
+                return Math.max(max, count);
+            }, 0);
+
+        const achievable = e.type === "consecutive"
+            ? possibleStreak >= e.required
+            : completed + remaining >= e.required;
+
+        const allowedMisses = Math.max(0, remaining - needed);
 
         const status = e.archived ? "archived" :
             now < e.startAt ? "upcoming" :
@@ -135,7 +155,9 @@ window.EventRewards = (() => {
         return {
             states, completed, missed, remaining,
             longestStreak, progress, unlocked, status,
-            needed: Math.max(0, e.required - progress),
+            needed,
+            achievable,
+            allowedMisses,
             percentage: Math.min(100, progress / e.required * 100),
 
             dailyRewards: e.dailyRewards.map(r => ({
@@ -182,11 +204,19 @@ window.EventRewards = (() => {
             }
             e.slots.forEach(s => {
                 const record = e.records[s.id];
+                const earned = Boolean(record?.completedAt);
+                const missed =
+                    record?.status === "missed" ||
+                    (!earned && now >= s.end);
 
-                if (record || now >= s.end) {
+                if (earned || missed) {
                     addRewards(
-                        e.dailyRewards, s.id, Boolean(record),
-                        record?.completedAt || new Date(s.end).toISOString()
+                        e.dailyRewards,
+                        s.id,
+                        earned,
+                        record?.completedAt ||
+                        record?.updatedAt ||
+                        new Date(s.end).toISOString()
                     );
                 }
             });
