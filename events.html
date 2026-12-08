@@ -1,0 +1,333 @@
+<!--游戏活动管理页面-->
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Game Events | TaskQuest</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="../css/mystyle.css">
+    <link rel="stylesheet" href="../css/event-manager.css">
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+    <script src="../js/mymain.js" defer></script>
+    <script src="../js/event-reward.js" defer></script>
+    <script src="../js/events.js" defer></script>
+    <a href="../index.html">Home</a>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <header class="navbar">
+        <a class="brand" href="../index.html">
+            <span class="logo" aria-hidden="true">✓</span>
+            <span>TaskQuest</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="../index.html">Home</a>
+            <a href="./games.html">Game Library</a>
+            <a href="./events.html" aria-current="page">Game Events</a>
+        </nav>
+
+        <button id="themeToggle" type="button">
+            Theme: System
+        </button>
+    </header>
+
+    <!-- MAIN CONTENT -->
+
+    <main class="ev-main">
+
+        <p class="ev-breadcrumb">Workspace / Game Events</p>
+
+        <div class="ev-heading">
+            <div>
+                <h1>Game Events</h1>
+                <p>Track every adventure and reward.</p>
+            </div>
+
+            <button id="createEventButton" class="ev-primary" type="button">
+                + Create Event
+            </button>
+        </div>
+
+        <!-- STATISTICS -->
+
+        <section class="ev-stats">
+            <article class="ev-stat">
+                <span>Active Events</span>
+                <strong id="activeEvents">0</strong>
+            </article>
+
+            <article class="ev-stat">
+                <span>Rewards Ready</span>
+                <strong id="readyRewards">0</strong>
+            </article>
+
+            <article class="ev-stat">
+                <span>Ending Soon</span>
+                <strong id="endingSoon">0</strong>
+            </article>
+        </section>
+
+        <!-- SEARCH AND FILTER -->
+
+        <div class="ev-toolbar">
+            <input type="search" id="searchEvents" placeholder="Search events..." aria-label="Search events">
+
+            <select id="filterGame" aria-label="Filter by game">
+                <option value="all">All Games</option>
+            </select>
+
+            <select id="filterStatus" aria-label="Filter by status">
+                <option value="all">All Events</option>
+                <option value="active">Active</option>
+                <option value="upcoming">Upcoming</option>
+                <option value="completed">Completed</option>
+                <option value="expired">Expired</option>
+                <option value="archived">Archived</option>
+            </select>
+        </div>
+
+        <!-- EVENT CARDS -->
+
+        <section id="eventGrid" class="ev-grid" aria-label="Game events">
+        </section>
+
+        <p id="eventStatus" role="status"></p>
+
+    </main>
+
+    <!-- CREATE / EDIT EVENT DIALOG -->
+
+    <dialog id="eventDialog" class="ev-dialog" aria-labelledby="eventDialogTitle">
+
+        <div class="ev-dialog-heading">
+            <h2 id="eventDialogTitle">Create Event</h2>
+
+            <button id="closeEventDialog" type="button" aria-label="Close dialog">✕</button>
+        </div>
+
+        <form id="eventForm">
+
+            <input type="hidden" id="eventId">
+
+            <!-- EVENT COVER -->
+
+            <section class="ev-form-section">
+                <h3>Event Cover</h3>
+
+                <img id="eventCoverPreview" alt="Event cover preview" hidden>
+
+                <label for="eventCover">Upload Event Cover</label>
+
+                <input type="file" id="eventCover" accept="image/png,image/jpeg,image/webp">
+
+                <small>PNG, JPEG or WEBP. Maximum 1 MB.</small>
+
+                <button id="removeEventCover" type="button">
+                    Remove Cover
+                </button>
+            </section>
+
+            <!-- BASIC INFORMATION -->
+
+            <section class="ev-form-section">
+
+                <h3>Event Information</h3>
+
+                <div class="ev-form-grid">
+
+                    <div class="ev-field">
+                        <label for="eventGame">Game *</label>
+                        <select id="eventGame" required></select>
+                    </div>
+
+                    <div class="ev-field">
+                        <label for="eventName">Event Name *</label>
+                        <input id="eventName" type="text" maxlength="100" required>
+                    </div>
+
+                    <div class="ev-field">
+                        <label for="eventType">Event Type</label>
+
+                        <select id="eventType">
+                            <option value="daily-login">Daily Login</option>
+                            <option value="daily-quest">Daily Quest</option>
+                            <option value="total">Total Completion</option>
+                            <option value="consecutive">Consecutive Login</option>
+                            <option value="one-time">One-time Event</option>
+                        </select>
+                    </div>
+
+                    <div class="ev-field">
+                        <label for="eventTimezone">Time Zone</label>
+
+                        <select id="eventTimezone">
+                            <option value="UTC">UTC</option>
+                            <option value="UTC-05:00">UTC-05:00</option>
+                            <option value="UTC-04:00">UTC-04:00</option>
+                            <option value="UTC+08:00">UTC+08:00</option>
+                            <option value="UTC+09:00">UTC+09:00</option>
+                            <option value="America/New_York">New York</option>
+                            <option value="America/Los_Angeles">Los Angeles</option>
+                            <option value="Asia/Shanghai">Shanghai</option>
+                            <option value="Asia/Tokyo">Tokyo</option>
+                            <option value="Europe/London">London</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="ev-field">
+                    <label for="eventDescription">Description</label>
+
+                    <textarea id="eventDescription" rows="3" maxlength="500" placeholder="Event details..."></textarea>
+                </div>
+
+            </section>
+
+            <!-- EVENT SCHEDULE -->
+
+            <section class="ev-form-section">
+
+                <h3>Event Schedule</h3>
+
+                <div class="ev-form-grid">
+
+                    <div class="ev-field">
+                        <label for="eventStart">Start Date & Time *</label>
+                        <input type="datetime-local" id="eventStart" required>
+                    </div>
+
+                    <div class="ev-field">
+                        <label for="eventEnd">End Date & Time *</label>
+                        <input type="datetime-local" id="eventEnd" required>
+                    </div>
+
+                    <div class="ev-field" id="resetField">
+                        <label for="eventReset">Daily Reset Time</label>
+                        <input type="time" id="eventReset" value="04:00" required>
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- COMPLETION RULES -->
+
+            <section class="ev-form-section">
+
+                <h3>Completion Requirements</h3>
+
+                <div class="ev-form-grid">
+
+                    <div class="ev-field" id="opportunityField">
+                        <label for="totalOpportunities">
+                            Total Available Opportunities
+                        </label>
+
+                        <input type="number" id="totalOpportunities" min="1" max="365" step="1" value="14">
+                    </div>
+
+                    <div class="ev-field">
+                        <label for="requiredCompletions">
+                            Minimum Required Completions
+                        </label>
+
+                        <input type="number" id="requiredCompletions" min="1" max="365" step="1" value="7" required>
+                    </div>
+
+                </div>
+
+                <div class="ev-field">
+                    <label for="afterRequirement">
+                        After Meeting Minimum Requirements
+                    </label>
+
+                    <select id="afterRequirement">
+                        <option value="continue">
+                            Continue tracking all rewards
+                        </option>
+
+                        <option value="stop-reminders">
+                            Stop future completion reminders
+                        </option>
+                    </select>
+                </div>
+
+                <label class="ev-checkbox">
+                    <input type="checkbox" id="allowBackfill" checked>
+                    Allow recording missed previous days or completions
+                </label>
+
+                <p id="scheduleSummary"></p>
+
+            </section>
+
+            <!-- MULTIPLE DAILY REWARDS -->
+
+            <section class="ev-form-section">
+
+                <h3>Rewards Per Completion</h3>
+
+                <p class="ev-help">
+                    Add all rewards earned from one completion.
+                </p>
+
+                <div id="dailyRewardList"></div>
+
+                <button id="addDailyReward" type="button">
+                    + Add Reward
+                </button>
+
+            </section>
+
+            <!-- MULTIPLE FINAL REWARDS -->
+
+            <section class="ev-form-section">
+
+                <h3>Final Bonus Rewards</h3>
+
+                <p class="ev-help">
+                    Rewards unlocked after meeting the minimum requirement.
+                </p>
+
+                <div id="finalRewardList"></div>
+
+                <button id="addFinalReward" type="button">
+                    + Add Final Reward
+                </button>
+
+            </section>
+
+            <p id="eventFormMessage" role="alert"></p>
+
+            <div class="ev-form-actions">
+                <button id="cancelEventButton" type="button">
+                    Cancel
+                </button>
+
+                <button id="saveEventButton" class="ev-primary" type="submit">
+                    Save Event
+                </button>
+            </div>
+
+        </form>
+
+    </dialog>
+
+    <footer>
+        <p>TaskQuest — Every task is a quest.</p>
+    </footer>
+
+</body>
+
+</html>

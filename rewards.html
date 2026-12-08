@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Rewards History | TaskQuest</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="../css/mystyle.css">
+    <link rel="stylesheet" href="../css/rewards.css">
+
+    <script src="../js/mymain.js" defer></script>
+    <script src="../js/rewards.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- Navigation -->
+
+    <header class="navbar">
+
+        <a class="brand" href="../index.html">
+
+            <span class="logo" aria-hidden="true">✓</span>
+
+            <span>TaskQuest</span>
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="../index.html">Home</a>
+
+            <a href="./games.html">Game Library</a>
+
+            <a href="./events.html">Game Events</a>
+
+            <a href="./tasks.html">Tasks</a>
+
+            <a href="./rewards.html" aria-current="page">Rewards</a>
+
+        </nav>
+
+        <button id="themeToggle" type="button">
+            Theme: System
+        </button>
+
+    </header>
+
+    <!-- Main Content -->
+
+    <main class="rw-main">
+
+        <p class="rw-breadcrumb">
+            Workspace / Rewards
+        </p>
+
+        <div class="rw-heading">
+
+            <div>
+
+                <h1>Rewards History</h1>
+
+                <p>How much did I earn?</p>
+
+            </div>
+
+            <button id="clearHistory" type="button">
+                Clear Task History
+            </button>
+
+        </div>
+
+        <!-- Filter -->
+
+        <div class="rw-toolbar">
+
+            <select id="historyGame" aria-label="Show history for game">
+                <option value="all">All games</option>
+            </select>
+
+        </div>
+
+        <!-- History -->
+
+        <div id="historySummary" class="rw-history-summary">
+        </div>
+
+        <div id="historyGroups">
+        </div>
+
+        <p id="rewardStatus" class="rw-status" role="status">
+        </p>
+
+    </main>
+
+    <footer>
+
+        <p>TaskQuest — Every task is a quest.</p>
+
+    </footer>
+
+</body>
+
+</html>
