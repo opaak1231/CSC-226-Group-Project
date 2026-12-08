@@ -30,6 +30,7 @@ const taskTitle = $("taskTitle");
 const taskGame = $("taskGame");
 const taskPriority = $("taskPriority");
 const taskDeadline = $("taskDeadline");
+const taskRepeat = $("taskRepeat");
 const taskNotes = $("taskNotes");
 const rewardRows = $("taskRewardList");
 
@@ -87,6 +88,40 @@ function compareDeadlines(a, b) {
     if (!a.deadline) return 1;
     if (!b.deadline) return -1;
     return a.deadline.localeCompare(b.deadline);
+}
+
+// Repeatable tasks
+function toInputValue(date) {
+    function pad(n) {
+        return String(n).padStart(2, "0");
+    }
+    return date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" +
+        pad(date.getDate()) + "T" + pad(date.getHours()) + ":" +
+        pad(date.getMinutes());
+}
+ 
+function nextDeadline(deadline, repeat, anchorDay, now) {
+    now = now || new Date();
+    const date = new Date(deadline);
+ 
+    if (repeat !== "daily" && repeat !== "weekly" && repeat !== "monthly") {
+        return "";
+    }
+ 
+    do {
+        if (repeat === "daily") {
+            date.setDate(date.getDate() + 1);
+        } else if (repeat === "weekly") {
+            date.setDate(date.getDate() + 7);
+        } else {
+            date.setDate(1);
+            date.setMonth(date.getMonth() + 1);
+            const lastDay = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+            date.setDate(Math.min(anchorDay, lastDay));
+        }
+    } while (date <= now);
+ 
+    return toInputValue(date);
 }
 
 // Show tasks and stats
@@ -187,6 +222,7 @@ function makeTaskItem(task) {
     title.textContent = task.title;
 
     const parts = [task.priority];
+    if (task.repeat) parts.push("Repeats " + task.repeat);
     if (gameName(task.gameId)) parts.push(gameName(task.gameId));
     if (task.deadline) parts.push("Due: " + new Date(task.deadline).toLocaleString());
 
@@ -258,9 +294,38 @@ function completeTask(id) {
         completedAt: now
     });
 
+    let nextText = "";
+ 
+    if (task.repeat && task.deadline) {
+        const next = nextDeadline(
+            task.deadline,
+            task.repeat,
+            task.repeatDay || Number(task.deadline.slice(8, 10))
+        );
+
+        if (next) {
+            tasks.push({
+                id: makeId(),
+                title: task.title,
+                gameId: task.gameId,
+                priority: task.priority,
+                deadline: next,
+                notes: task.notes,
+                rewards: (task.rewards || []).map(function (r) {
+                    return { category: r.category, amount: r.amount };
+                }),
+                repeat: task.repeat,
+                repeatDay: task.repeatDay,
+                completed: false,
+                completedAt: ""
+            });
+            nextText = " Next one is due " + new Date(next).toLocaleString() + ".";
+        }
+    }
+
     save(TASK_KEY, tasks);
     save(REWARD_KEY, history);
-    statusText.textContent = "Task completed!";
+    statusText.textContent = "Task completed!" + nextText;
     render();
 }
 
@@ -326,6 +391,7 @@ function openDialog(id) {
         taskGame.value = task.gameId;
         taskPriority.value = task.priority;
         taskDeadline.value = task.deadline;
+        taskRepeat.value = task.repeat || "none";
         taskNotes.value = task.notes;
 
         for (let i = 0; i < task.rewards.length; i++) {
@@ -365,12 +431,19 @@ taskForm.addEventListener("submit", function (event) {
         deadline: taskDeadline.value,
         notes: taskNotes.value.trim(),
         rewards: rewards,
+        repeat: taskRepeat.value === "none" ? "" : taskRepeat.value,
+        repeatDay: taskDeadline.value ? Number(taskDeadline.value.slice(8, 10)) : 0,
         completed: false,
         completedAt: ""
     };
 
     if (!task.title) {
         formMessage.textContent = "Task title is required.";
+        return;
+    }
+
+    if (task.repeat && !task.deadline) {
+        formMessage.textContent = "Repeating tasks need a deadline.";
         return;
     }
 

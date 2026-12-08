@@ -8,6 +8,7 @@ TaskQuest is a productivity and game event tracking website that helps users man
 - Live countdown to when a task is about to expire
 - Overall count of all tasks that have been added to the task board and their status
 - Customizable reward for tasks
+- Option to make a task repeatable 
 
 #### Rewards history page
 - Showcases total rewards gained from both tasks and events
